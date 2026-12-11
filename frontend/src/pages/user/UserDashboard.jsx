@@ -31,8 +31,8 @@ function HomePage() {
           </h2>
 
           {/* Increased horizontal and vertical gaps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center gap-y-16 gap-x-16 lg:gap-x-70 max-w-408 mx-auto">
-            <div className="min-w-0">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 justify-items-center gap-y-12 sm:gap-y-16 gap-x-6 lg:gap-x-8 max-w-7xl mx-auto">
+            <div className="min-w-0 w-full lg:col-span-2">
               <FeatureCard
                 color="from-rose-400 to-rose-600"
                 heading="📑 Resume Analyzer"
@@ -42,7 +42,7 @@ function HomePage() {
               />
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0 w-full lg:col-span-2">
               <FeatureCard
                 color="from-indigo-400 to-blue-600"
                 heading="🗣️ Mock Interview"
@@ -52,7 +52,7 @@ function HomePage() {
               />
             </div>
 
-            <div className="min-w-0">
+            <div className="min-w-0 w-full lg:col-span-2">
               <FeatureCard
                 color="from-orange-400 to-amber-600"
                 heading="🎯 Study Planner"
@@ -62,8 +62,8 @@ function HomePage() {
               />
             </div>
 
-            {/* Last 2 cards centered nicely underneath with the larger gap layout */}
-            <div className="min-w-0 lg:col-start-1 lg:translate-x-[60%]">
+            {/* Center the final two cards under the first row on wide screens. */}
+            <div className="min-w-0 w-full lg:col-span-2 lg:col-start-2">
               <FeatureCard
                 color="from-emerald-400 to-green-600"
                 heading="📝 Notes"
@@ -73,7 +73,7 @@ function HomePage() {
               />
             </div>
 
-            <div className="min-w-0 lg:col-start-2 lg:translate-x-[60%]">
+            <div className="min-w-0 w-full lg:col-span-2 lg:col-start-4">
               <FeatureCard
                 color="from-yellow-400 to-yellow-600"
                 heading="🕒 History"
@@ -107,7 +107,7 @@ function FeatureCard({ color, heading, description, image, link }) {
   return (
     <div
       onClick={() => navigate(link)}
-      className="group w-full max-w-sm sm:w-80 md:w-96 bg-white dark:bg-slate-800 rounded-3xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-2 border-gray-200 dark:border-slate-700"
+      className="group w-full max-w-sm bg-white dark:bg-slate-800 rounded-3xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-2 border-gray-200 dark:border-slate-700"
     >
       <div className="h-48 sm:h-56 overflow-hidden">
         <img

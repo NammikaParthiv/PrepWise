@@ -123,7 +123,7 @@ function Result() {
           </button>
 
           <button
-            onClick={() => navigate("/u/history", { replace: true })}
+            onClick={() => navigate("/u/history", { replace: true, state: { activeTab: "interview" } })}
             className="w-full sm:w-auto bg-blue-500 hover:bg-blue-600 text-white px-8 py-3.5 sm:px-10 sm:py-4 rounded-xl text-lg sm:text-xl font-semibold cursor-pointer transition shadow-md"
           >
             📜 View History

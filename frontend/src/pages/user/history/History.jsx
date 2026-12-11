@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "../../../utils/axios.js";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const parseDateTime = (dateString) => {
   if (!dateString) return { dateStr: "N/A", timeStr: "--:--" };
@@ -21,7 +21,8 @@ const parseDateTime = (dateString) => {
 };
 
 function History() {
-  const [activeTab, setActiveTab] = useState("resume");
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(location.state?.activeTab === "interview" ? "interview" : "resume");
 
   const [loading, setLoading] = useState(true);
   const [pageLoading, setPageLoading] = useState(false);

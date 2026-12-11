@@ -19,7 +19,7 @@ function NavBar() {
       <div className="flex items-center gap-3">
         {!isExcluded && (
           <button
-            onClick={() => navigate(-1)}
+            onClick={() => navigate(path === "/u/history" ? "/u" : -1)}
             className="group relative flex items-center justify-center p-2.5 md:px-5 md:py-3 rounded-xl font-bold bg-indigo-500 hover:bg-linear-to-r hover:from-orange-500 hover:to-amber-500 text-white shadow-lg transition-all duration-300 ease-out hover:scale-105 hover:shadow-orange-500/50 active:scale-95 cursor-pointer overflow-hidden border border-violet-500 hover:border-orange-300/40"
             title="Go Back"
           >
