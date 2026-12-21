@@ -5,6 +5,7 @@ const UsersPage = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
+  const [updatingPlanId, setUpdatingPlanId] = useState(null);
 
   const [page, setPage] = useState(1);
 
@@ -77,6 +78,27 @@ const UsersPage = () => {
     }
   };
 
+  const togglePremium = async (user) => {
+    const isPremium = !user.isPremium;
+    setUpdatingPlanId(user._id);
+
+    try {
+      const response = await axios.patch(`/api/admin/users/${user._id}/premium`, {
+        isPremium,
+      });
+      setUsers((currentUsers) =>
+        currentUsers.map((currentUser) =>
+          currentUser._id === user._id ? response.data.user : currentUser,
+        ),
+      );
+    } catch (error) {
+      console.error("Plan update failed:", error);
+      alert(error.response?.data?.msg || "Failed to update the user's plan.");
+    } finally {
+      setUpdatingPlanId(null);
+    }
+  };
+
   return (
     <div className="min-h-screen transition-colors duration-500 bg-linear-to-br from-blue-100 via-sky-50 to-indigo-100 dark:from-slate-900 dark:via-indigo-950 dark:to-slate-900 text-slate-900 dark:bg-slate-900 dark:text-white overflow-x-hidden">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -118,12 +140,13 @@ const UsersPage = () => {
         ) : (
           <div>
             <div className="rounded-3xl border overflow-x-auto bg-white border-indigo-100 shadow-xl dark:bg-slate-800 dark:border-gray-700">
-              <table className="w-full text-left min-w-162">
+              <table className="w-full min-w-[850px] text-left">
                 <thead>
                   <tr className="bg-indigo-200 text-indigo-700 dark:bg-slate-700 dark:text-indigo-300 uppercase text-xs font-black tracking-widest">
                     <th className="px-6 sm:px-8 py-5 sm:py-6">UserName</th>
                     <th className="px-6 sm:px-8 py-5 sm:py-6">Email account</th>
                     <th className="px-6 sm:px-8 py-5 sm:py-6">Joined Date</th>
+                    <th className="px-6 sm:px-8 py-5 sm:py-6">Plan</th>
                     <th className="px-6 sm:px-8 py-5 sm:py-6 text-right">
                       Remove
                     </th>
@@ -145,6 +168,29 @@ const UsersPage = () => {
                         {user.createdAt
                           ? new Date(user.createdAt).toLocaleDateString()
                           : "N/A"}
+                      </td>
+                      <td className="px-6 sm:px-8 py-5 sm:py-6">
+                        <div className="flex items-center gap-3">
+                          <span className={`rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wide ${
+                            user.isPremium
+                              ? "bg-lime-100 text-[#1558C9] dark:bg-lime-300/15 dark:text-[#D4FF24]"
+                              : "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                          }`}>
+                            {user.isPremium ? "Premium" : "Free"}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={updatingPlanId === user._id}
+                            onClick={() => togglePremium(user)}
+                            className="rounded-lg border border-indigo-200 px-3 py-1.5 text-xs font-bold text-indigo-700 transition hover:bg-indigo-50 disabled:cursor-wait disabled:opacity-50 dark:border-indigo-700 dark:text-indigo-300 dark:hover:bg-slate-700"
+                          >
+                            {updatingPlanId === user._id
+                              ? "Saving..."
+                              : user.isPremium
+                                ? "Set Free"
+                                : "Set Premium"}
+                          </button>
+                        </div>
                       </td>
                       <td className="px-6 sm:px-8 py-5 sm:py-6 text-right">
                         <button

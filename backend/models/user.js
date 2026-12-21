@@ -20,6 +20,10 @@ const UserSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
+    isPremium: {
+      type: Boolean,
+      default: false,
+    },
     college: {
       type: String,
       default: "",

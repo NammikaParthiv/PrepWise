@@ -23,6 +23,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthProvider";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import Premium from "./pages/user/Premium";
 function App() {
   const { user } = useAuth();
   const location = useLocation();
@@ -73,6 +74,7 @@ function App() {
           <Route path="/u/history" element={<History />} />
           <Route path="/u/study_planner" element={<StudyPlanner />} />
           <Route path="/u/profile" element={<Profile />} />
+          <Route path="/u/premium" element={<Premium />} />
           <Route
             path="/u/interview_simulator/result"
             element={<InterviewReport />}

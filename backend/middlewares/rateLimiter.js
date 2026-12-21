@@ -10,6 +10,7 @@ const aiRateLimiter = async (req, res, next) => {
     }
 
     const userId = req.user._id.toString();
+    const dailyLimit = req.user.isPremium ? 10 : 5;
 
     // One counter per user
     const key = `rate:ai:user:${userId}`;
@@ -42,13 +43,13 @@ const aiRateLimiter = async (req, res, next) => {
     //   ttl,
     // });
 
-    const remaining = Math.max(5 - currentCount, 0);
+    const remaining = Math.max(dailyLimit - currentCount, 0);
 
-    res.setHeader("X-RateLimit-Limit", 5);
+    res.setHeader("X-RateLimit-Limit", dailyLimit);
     res.setHeader("X-RateLimit-Remaining", remaining);
 
-    // More than 5 requests
-    if (currentCount > 5) {
+    // More than the user's daily plan limit
+    if (currentCount > dailyLimit) {
       const ttl = await redisClient.ttl(key);
 
       res.setHeader(

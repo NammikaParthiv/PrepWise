@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "../utils/axios.js";
 import { useAuth } from "../context/AuthProvider.jsx";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
@@ -14,12 +15,16 @@ import {
   FaGripVertical,
   FaSpinner,
   FaExpand,
+  FaCrown,
+  FaLock,
 } from "react-icons/fa";
 
 const References = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const isAdmin = user?.role === "admin";
+  const hasPremiumAccess = isAdmin || Boolean(user?.isPremium);
   const [activeCategory, setActiveCategory] = useState("Frontend");
   const [materials, setMaterials] = useState({
     Frontend: [],
@@ -43,6 +48,8 @@ const References = () => {
   ];
 
   useEffect(() => {
+    if (!hasPremiumAccess) return;
+
     const fetchReferences = async () => {
       try {
         const response = await axios.get("/api/references");
@@ -52,7 +59,7 @@ const References = () => {
       }
     };
     fetchReferences();
-  }, []);
+  }, [hasPremiumAccess]);
 
   const handleFileUpload = async (event) => {
     const file = event.target.files[0];
@@ -146,6 +153,66 @@ const References = () => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
     return `${backendUrl}${rawPath.startsWith("/") ? rawPath : `/${rawPath}`}`;
   };
+
+  if (!hasPremiumAccess) {
+    const previewNotes = [
+      "React Patterns and Hooks",
+      "JavaScript Interview Notes",
+      "API Design and HTTP",
+      "Data Structures and Algorithms",
+      "Database Design Essentials",
+      "System Design Foundations",
+    ];
+
+    return (
+      <div className="relative min-h-screen overflow-hidden bg-linear-to-br from-indigo-50 via-blue-50 to-violet-100 text-slate-900 dark:from-slate-950 dark:via-indigo-950/40 dark:to-slate-950 dark:text-white">
+        <main aria-hidden="true" className="pointer-events-none select-none px-4 pb-16 pt-12 blur-[5px] opacity-60 sm:px-6 sm:pt-20">
+          <div className="mx-auto max-w-7xl">
+            <header className="mb-8 sm:mb-12">
+              <div className="h-9 w-56 rounded-lg bg-slate-400/60 dark:bg-slate-600/60 sm:h-12 sm:w-80" />
+              <div className="mt-3 h-4 w-72 max-w-full rounded bg-slate-300/70 dark:bg-slate-700/70" />
+            </header>
+            <div className="mb-8 flex gap-2 overflow-hidden rounded-2xl border border-slate-200 bg-white/70 p-2 dark:border-slate-800 dark:bg-slate-900/70">
+              {["Frontend", "Backend", "DSA", "CS Core", "Practice"].map((category) => (
+                <span key={category} className="rounded-xl bg-indigo-100 px-4 py-3 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 sm:px-6 sm:text-sm">
+                  {category}
+                </span>
+              ))}
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              {previewNotes.map((title) => (
+                <div key={title} className="min-h-44 rounded-3xl border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-800 dark:bg-slate-900 sm:min-h-52 sm:p-8">
+                  <div className="mb-6 h-12 w-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950" />
+                  <div className="h-5 w-4/5 rounded bg-slate-300 dark:bg-slate-700" />
+                  <div className="mt-4 h-3 w-1/2 rounded bg-slate-200 dark:bg-slate-800" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </main>
+
+        <div className="absolute inset-0 z-10 grid place-items-center bg-white/35 px-4 backdrop-blur-[2px] dark:bg-slate-950/55">
+          <section className="w-full max-w-md rounded-3xl border border-[#1558C9]/15 bg-white p-7 text-center shadow-2xl shadow-blue-950/20 dark:border-white/10 dark:bg-slate-900 sm:p-9">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1558C9] text-white shadow-lg shadow-blue-900/25 dark:bg-[#D4FF24] dark:text-[#0B1E4B]">
+              <FaLock className="text-2xl" />
+            </div>
+            <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#1558C9] dark:text-[#D4FF24]">PrepWise Premium</p>
+            <h1 className="mt-2 text-2xl font-black tracking-tight text-[#0B1E4B] dark:text-white sm:text-3xl">Unlock the detailed notes library</h1>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              Get structured notes for frontend, backend, DSA, and core CS topics, alongside your expanded daily AI limit.
+            </p>
+            <button
+              type="button"
+              onClick={() => navigate("/u/premium")}
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1558C9] px-5 py-3.5 font-extrabold text-white shadow-lg shadow-blue-900/20 transition hover:bg-[#124CA9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1558C9] dark:bg-[#D4FF24] dark:text-[#0B1E4B] dark:hover:bg-[#E2FF5C]"
+            >
+              <FaCrown /> Get Premium
+            </button>
+          </section>
+        </div>
+      </div>
+    );
+  }
 
   const renderCardContent = (file, dragHandleProps = null) => (
     <div

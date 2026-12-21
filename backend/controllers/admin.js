@@ -207,6 +207,35 @@ export const getUsers = async (req, res) => {
   }
 };
 
+export const setUserPremium = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { isPremium } = req.body;
+
+    if (typeof isPremium !== "boolean") {
+      return res.status(400).json({ msg: "isPremium must be true or false" });
+    }
+
+    const user = await User.findOneAndUpdate(
+      { _id: id, role: "user" },
+      { $set: { isPremium } },
+      { new: true, runValidators: true }
+    ).select("-password");
+
+    if (!user) {
+      return res.status(404).json({ msg: "User not found" });
+    }
+
+    return res.status(200).json({
+      msg: `User ${isPremium ? "upgraded to Premium" : "moved to Free"}`,
+      user,
+    });
+  } catch (error) {
+    console.error("Update user plan error:", error);
+    return res.status(500).json({ msg: "Server Error" });
+  }
+};
+
 export const deleteUser = async (req, res) => {
   try {
     const { id } = req.params;

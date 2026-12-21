@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "../../../utils/axios.js";
 import { showErrorAlert } from "../../../utils/errorMessage.js";
+import { FaArrowRight, FaBriefcase, FaCheck, FaClock, FaPen, FaVideo } from "react-icons/fa";
 
 function InterviewSimulator() {
   const navigate = useNavigate();
@@ -82,108 +83,116 @@ function InterviewSimulator() {
   };
 
   return (
-    <div className="relative min-h-screen pb-16 sm:pb-20 bg-linear-to-br from-blue-500 via-blue-200 to-indigo-500 dark:from-indigo-900 dark:via-slate-900 dark:to-black text-black dark:text-white px-4 sm:px-6">
-
+    <div className="relative min-h-screen overflow-hidden bg-linear-to-br from-[#F4F5F8] via-[#EAF0F9] to-[#F5F0E8] px-4 pb-16 text-slate-900 dark:from-[#090D16] dark:via-[#101827] dark:to-[#11172A] dark:text-white sm:px-6">
       {loading && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-center items-center bg-black/80 backdrop-blur-sm px-4">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 border-8 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-          <h1 className="text-2xl sm:text-4xl font-black text-white mt-8 sm:mt-10 animate-pulse tracking-widest text-center">
-            GENERATING QUESTIONS...
-          </h1>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#07152E]/65 px-4 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-3xl border border-white/15 bg-white p-8 text-center shadow-2xl dark:bg-slate-900 sm:p-10">
+            <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#1558C9]/20 border-t-[#1558C9] dark:border-[#D4FF24]/20 dark:border-t-[#D4FF24]" />
+            <h1 className="mt-6 text-2xl font-black text-[#0B1E4B] dark:text-white sm:text-3xl">Putting your questions together</h1>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">This usually takes a few seconds. Hang tight.</p>
+          </div>
         </div>
       )}
 
       <div
-        className={`transition-opacity duration-500 ${loading ? "opacity-20 pointer-events-none" : "opacity-100"}`}
+        className={`mx-auto max-w-6xl transition-opacity duration-300 ${loading ? "pointer-events-none opacity-30" : "opacity-100"}`}
       >
-        <div className="pt-10 sm:pt-16">
-          <h1 className="text-3xl sm:text-5xl font-extrabold p-4 sm:p-6 bg-linear-to-r from-blue-500 to-violet-600 dark:from-indigo-700 dark:to-violet-600 text-white rounded-2xl shadow-2xl text-center w-full sm:w-fit mx-auto">
-            Mock Interview 
+        <header className="pb-5 pt-8 sm:pb-6 sm:pt-10">
+          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-[#0B1E4B] dark:text-white sm:text-6xl">
+            Mock Interview
           </h1>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+            A little practice can make the real conversation feel easier. Choose a role and a format to get started.
+          </p>
+        </header>
+
+        <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:gap-5">
+          <section className="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-8">
+            <div>
+              <h2 className="text-xl font-bold text-[#0B1E4B] dark:text-white sm:text-2xl">Choose a role</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">What are you preparing for?</p>
+            </div>
+
+            <label htmlFor="interview-role" className="mb-2 mt-8 block text-sm font-bold text-slate-700 dark:text-slate-200">Job role</label>
+            <div className="relative">
+              <FaBriefcase className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              <select
+                id="interview-role"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                className="w-full appearance-none rounded-xl border border-slate-300 bg-slate-50 py-3.5 pl-11 pr-4 text-base font-semibold text-slate-800 outline-none transition focus:border-[#1558C9] focus:ring-4 focus:ring-[#1558C9]/10 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-[#D4FF24] dark:focus:ring-[#D4FF24]/10"
+              >
+                <option value="">Select a role</option>
+                <option value="frontend">Frontend Developer</option>
+                <option value="backend">Backend Developer</option>
+                <option value="fullstack">MERN Full Stack Developer</option>
+                <option value="data_analyst">Data Analyst</option>
+              </select>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Questions will be shaped around the role you choose.</p>
+          </section>
+
+          <section className="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-8">
+            <div>
+              <h2 className="text-xl font-bold text-[#0B1E4B] dark:text-white sm:text-2xl">Choose how to practise</h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Go at your own pace or practise out loud.</p>
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                aria-pressed={interviewType === "written"}
+                onClick={() => handleTypeSelect("written")}
+                className={`rounded-xl border p-5 text-left transition-colors ${interviewType === "written" ? "border-[#1558C9] bg-[#EFF5FF] dark:border-[#D4FF24] dark:bg-[#1558C9]/15" : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"}`}
+              >
+                <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${interviewType === "written" ? "bg-[#1558C9] text-white dark:bg-[#D4FF24] dark:text-[#0B1E4B]" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}><FaPen /></span>
+                <span className="mt-4 flex items-center justify-between gap-2 text-base font-extrabold text-[#0B1E4B] dark:text-white">
+                  Written practice
+                  {interviewType === "written" && <FaCheck className="text-sm text-[#1558C9] dark:text-[#D4FF24]" />}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-slate-500 dark:text-slate-400">Think through each question and write your answer.</span>
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={interviewType === "live"}
+                onClick={() => handleTypeSelect("live")}
+                className={`rounded-xl border p-5 text-left transition-colors ${interviewType === "live" ? "border-[#1558C9] bg-[#EFF5FF] dark:border-[#D4FF24] dark:bg-[#1558C9]/15" : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"}`}
+              >
+                <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${interviewType === "live" ? "bg-[#1558C9] text-white dark:bg-[#D4FF24] dark:text-[#0B1E4B]" : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"}`}><FaVideo /></span>
+                <span className="mt-4 flex items-center justify-between gap-2 text-base font-extrabold text-[#0B1E4B] dark:text-white">
+                  Live video practice
+                  {interviewType === "live" && <FaCheck className="text-sm text-[#1558C9] dark:text-[#D4FF24]" />}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-slate-500 dark:text-slate-400">Speak your answers with your camera on.</span>
+              </button>
+            </div>
+          </section>
         </div>
-        <div className="w-full max-w-4xl mx-auto flex flex-col shadow-2xl rounded-2xl border-2 p-6 sm:p-10 mt-8 sm:mt-16 bg-amber-300 dark:bg-slate-800 border-gray-300 dark:border-slate-700">
-          
-          <p className="text-xl sm:text-2xl mb-4 text-center font-medium">
-            Select your job role for giving the interview:
-          </p>
 
-          <select
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-            className="border-2 border-indigo-500 w-full sm:w-3/4 mx-auto rounded-lg p-3 sm:p-4 text-lg sm:text-xl bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer mb-8"
-          >
-            <option value="">Select Job Role</option>
-            <option value="frontend">Frontend Developer</option>
-            <option value="backend">Backend Developer</option>
-            <option value="fullstack">MERN Full Stack Developer</option>
-            <option value="data_analyst">Data Analyst</option>
-          </select>
-
-          <p className="text-xl sm:text-2xl mb-4 text-center font-medium">
-            Choose your interview format:
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full sm:w-3/4 mx-auto mb-8">
-            <div
-              onClick={() => handleTypeSelect("written")}
-              className={`cursor-pointer p-5 rounded-xl border-2 transition-all flex flex-col items-center text-center ${
-                interviewType === "written"
-                  ? "border-green-600 bg-white dark:bg-slate-900 shadow-xl scale-105"
-                  : "border-gray-400 dark:border-slate-700 bg-gray-100 dark:bg-slate-900/50 opacity-75 hover:opacity-100"
-              }`}
-            >
-              <span className="text-3xl mb-2">📝</span>
-              <h3 className="text-lg font-bold">Written Test Exam</h3>
-              <p className="text-sm mt-1 text-gray-600 dark:text-gray-400">
-                Answer descriptive questions in text form at your own pace.
-              </p>
-            </div>
-
-            <div
-              onClick={() => handleTypeSelect("live")}
-              className={`cursor-pointer p-5 rounded-xl border-2 transition-all flex flex-col items-center text-center ${
-                interviewType === "live"
-                  ? "border-green-600 bg-white dark:bg-slate-900 shadow-xl scale-105"
-                  : "border-gray-400 dark:border-slate-700 bg-gray-100 dark:bg-slate-900/50 opacity-75 hover:opacity-100"
-              }`}
-            >
-              <span className="text-3xl mb-2">🎙️</span>
-              <h3 className="text-lg font-bold">Live Video & Voice</h3>
-              <p className="text-sm mt-1 text-gray-600 dark:text-gray-400">
-                Interactive real-time session with voice translation & camera.
-              </p>
-            </div>
+        <section className="mt-4 rounded-2xl border-l-4 border-[#1558C9] bg-[#EAF2FF] p-5 text-slate-700 dark:bg-[#1558C9]/15 dark:text-slate-200 sm:p-6">
+          <div className="flex items-center gap-2 text-[#123A7A] dark:text-[#D4FF24]">
+            <FaClock className="text-base" />
+            <h2 className="text-base font-extrabold">Quick Guidelines</h2>
           </div>
+          <ul className="mt-3 list-disc space-y-2 pl-6 text-base leading-relaxed">
+              {(interviewType === "written"
+                ? ["Answer each question in your own words", "Take your time before moving on", "Get feedback after you submit"]
+                : ["Choose a quiet, well-lit place", "Keep your camera and microphone ready", "Speak naturally and take your time"]
+              ).map((item) => (
+                <li key={item} className="pl-1">{item}</li>
+              ))}
+          </ul>
+        </section>
 
-          <div className="text-center bg-gray-200 dark:bg-slate-700 p-6 sm:p-8 border border-gray-500 dark:border-slate-600 rounded-xl mt-2">
-            <p className="text-2xl sm:text-3xl font-bold mb-4">
-              🔔 Instructions:
-            </p>
-            
-            {interviewType === "written" ? (
-              <ul className="text-base sm:text-xl font-semibold text-left list-disc list-inside space-y-2 max-w-md mx-auto">
-                <li>✅ Conceptual core questions</li>
-                <li>✅ Descriptive text-based answers</li>
-                <li>✅ Answer comfortably at your own pace</li>
-                <li>✅ AI evaluation and feedback</li>
-              </ul>
-            ) : (
-              <ul className="text-base sm:text-xl font-semibold text-left list-disc list-inside space-y-2 max-w-md mx-auto">
-                <li>✅ Clear camera visibility check</li>
-                <li>✅ Sit in a place with no voice disturbance</li>
-                <li>✅ Real-time voice interaction style</li>
-                <li>✅ AI evaluation and feedback</li>
-              </ul>
-            )}
-          </div>
-
+        <div className="mt-5 flex justify-end">
           <button
             type="button"
             disabled={loading}
-            className="self-center w-full sm:w-auto px-10 py-3.5 sm:py-4 text-lg sm:text-xl rounded-lg mt-8 sm:mt-10 font-bold transition-all duration-300 bg-green-600 hover:bg-green-700 cursor-pointer text-white shadow-lg"
             onClick={startInterview}
+            className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#1558C9] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-blue-900/20 transition hover:bg-[#124CA9] hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1558C9] disabled:cursor-wait disabled:opacity-60 dark:bg-[#D4FF24] dark:text-[#0B1E4B] dark:hover:bg-[#E2FF5C] sm:w-auto"
           >
-            Start Interview
+            Start practice <FaArrowRight className="text-sm" />
           </button>
         </div>
       </div>

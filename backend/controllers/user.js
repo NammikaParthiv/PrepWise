@@ -100,6 +100,7 @@ export const loginUser = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        isPremium: user.isPremium,
         profilePic_URL: user.profilePic_URL,
         college: user.college,
         phone: user.phone,

@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import axios from "../utils/axios.js";
 import { useAuth } from "../context/AuthProvider.jsx";
 import { showErrorAlert } from "../utils/errorMessage.js";
+import { useNavigate } from "react-router-dom";
+import { FaCrown, FaPlus } from "react-icons/fa";
 
 function Profile() {
   const { user, setUser } = useAuth();
+  const navigate = useNavigate();
   const [profileUser, setProfileUser] = useState(user);
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState("");
@@ -211,8 +214,22 @@ function Profile() {
                       className="text-lg sm:text-xl font-bold border-b-2 border-violet-500 focus:outline-none w-full py-1 mt-2 bg-transparent text-black dark:text-white"
                     />
                   ) : (
-                    <h2 className="text-xl sm:text-2xl font-bold mt-1 break-words">
-                      {currentUser?.name || "User??"}
+                    <h2 className="mt-1 flex flex-wrap items-center gap-2 break-words text-xl font-bold sm:text-2xl">
+                      <span>{currentUser?.name || "User??"}</span>
+                      {currentUser?.isPremium ? (
+                        <FaCrown aria-label="Premium member" className="shrink-0 text-amber-500" />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => navigate("/u/premium")}
+                          title="Premium"
+                          aria-label="Explore Premium"
+                          className="group inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1558C9]/10 text-[#1558C9] transition hover:w-[6.5rem] hover:gap-2 hover:bg-[#1558C9] hover:px-2 hover:text-white dark:bg-[#D4FF24]/10 dark:text-[#D4FF24] dark:hover:bg-[#D4FF24] dark:hover:text-[#030407]"
+                        >
+                          <FaPlus className="text-xs" />
+                          <span className="hidden text-xs font-bold group-hover:inline">Premium</span>
+                        </button>
+                      )}
                     </h2>
                   )}
                 </div>
@@ -317,7 +334,10 @@ function Profile() {
                 </div>
 
                 {/* Edit Button with only the emoji in the right corner (or Save/Cancel buttons when editing) */}
-                <div className="flex justify-end pt-2">
+                <div className="flex items-center justify-between gap-3 pt-2">
+                  <span className={`inline-flex items-center rounded-lg border px-3 py-1.5 text-xs font-bold ${currentUser?.isPremium ? "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-300" : "border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-300"}`}>
+                    {currentUser?.isPremium ? "Premium member" : "Free member"}
+                  </span>
                   {isEditing ? (
                     <div className="flex gap-2 w-full">
                       <button
