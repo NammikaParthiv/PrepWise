@@ -1,3 +1,5 @@
+import { notifyError } from "./notifications.js";
+
 export const getErrorMessage = (
   error,
   fallback = "Something went wrong. Please try again."
@@ -35,5 +37,5 @@ export const getErrorMessage = (
 };
 
 export const showErrorAlert = (error, fallback) => {
-  alert(getErrorMessage(error, fallback));
+  notifyError(getErrorMessage(error, fallback));
 };

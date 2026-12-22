@@ -224,10 +224,10 @@ function Profile() {
                           onClick={() => navigate("/u/premium")}
                           title="Premium"
                           aria-label="Explore Premium"
-                          className="group inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1558C9]/10 text-[#1558C9] transition hover:w-[6.5rem] hover:gap-2 hover:bg-[#1558C9] hover:px-2 hover:text-white dark:bg-[#D4FF24]/10 dark:text-[#D4FF24] dark:hover:bg-[#D4FF24] dark:hover:text-[#030407]"
+                          className="group inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden whitespace-nowrap rounded-xl border border-[#D4FF24]/60 bg-[#D4FF24] text-[#0B1E4B] shadow-sm transition-[width,background-color] duration-300 hover:w-28 hover:gap-2 hover:bg-[#E2FF5C] hover:px-2 focus-visible:w-28 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1558C9]"
                         >
-                          <FaPlus className="text-xs" />
-                          <span className="hidden text-xs font-bold group-hover:inline">Premium</span>
+                          <FaPlus className="shrink-0 text-lg" />
+                          <span className="ml-0 max-w-0 overflow-hidden text-sm font-extrabold opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-16 group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-16 group-focus-visible:opacity-100">Premium</span>
                         </button>
                       )}
                     </h2>

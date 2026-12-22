@@ -18,6 +18,7 @@ import {
   FaCrown,
   FaLock,
 } from "react-icons/fa";
+import { notifyError, notifySuccess } from "../utils/notifications.js";
 
 const References = () => {
   const { user } = useAuth();
@@ -77,8 +78,10 @@ const References = () => {
         },
       });
       setMaterials(res.data);
+      notifySuccess("Reference uploaded successfully.");
     } catch (error) {
       console.error("Error uploading file:", error);
+      notifyError(error.response?.data?.msg || "Reference upload failed.");
     } finally {
       setUploadingCategory(null);
       if (fileInputRef.current) {
@@ -95,8 +98,10 @@ const References = () => {
           `/api/references/${id}?category=${activeCategory}`,
         );
         setMaterials(res.data);
+        notifySuccess("Reference deleted successfully.");
       } catch (error) {
         console.error("Error in deleting the file:", error);
+        notifyError(error.response?.data?.msg || "Could not delete the reference.");
       }
     }
   };
@@ -114,9 +119,10 @@ const References = () => {
       setMaterials(res.data);
       setEditingId(null);
       setNewName("");
+      notifySuccess("Reference name updated.");
     } catch (error) {
       console.error("Error updating file name:", error);
-      alert("Backend route error");
+      notifyError(error.response?.data?.msg || "Could not update the reference name.");
     }
   };
 
@@ -139,8 +145,10 @@ const References = () => {
         items: currentList.map((item) => item._id),
       });
       setMaterials(res.data);
+      notifySuccess("Reference order saved.");
     } catch (error) {
       console.error("Failed to save reordered list:", error);
+      notifyError(error.response?.data?.msg || "Could not save the reference order.");
     }
   };
 
@@ -308,7 +316,7 @@ const References = () => {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-indigo-50/60 via-slate-50 to-blue-50/50 dark:from-slate-950 dark:via-indigo-950/40 dark:to-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-500 pb-16">
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-20 sm:pt-28">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
         <header className="flex flex-col md:flex-row md:items-center justify-between mb-8 sm:mb-12 gap-5">
           <div className="flex items-center gap-3.5 sm:gap-4">
             <div className="p-3.5 sm:p-4 bg-indigo-100 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 rounded-2xl text-2xl sm:text-3xl shrink-0 shadow-xs">

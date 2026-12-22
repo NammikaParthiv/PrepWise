@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "../../../utils/axios.js";
 import { showErrorAlert } from "../../../utils/errorMessage.js";
 import { FaArrowRight, FaBriefcase, FaCheck, FaClock, FaPen, FaVideo } from "react-icons/fa";
+import { notifyError } from "../../../utils/notifications.js";
 
 function InterviewSimulator() {
   const navigate = useNavigate();
@@ -12,14 +13,14 @@ function InterviewSimulator() {
 
   const handleTypeSelect = (type) => {
     if (type === "live") {
-      alert("⚠️ Note: This feature is not working due to insufficient RAM in the render deployment server.");
+      notifyError("This feature is unavailable because the server does not have enough memory right now.");
     }
     setInterviewType(type);
   };
 
   const startInterview = async () => {
     if (!role) {
-      alert("Please select a job role");
+      notifyError("Please select a job role.");
       return;
     }
     try {
@@ -62,7 +63,7 @@ function InterviewSimulator() {
             }
             if (response.data.interview.status === "failed") {
               clearInterval(interval);
-              alert(
+              notifyError(
                 response.data.interview.aiErrorMessage ||
                   "AI could not generate interview questions right now. The AI limit may be reached, the API key may have a problem, or the server may be unavailable. Please try again later."
               );

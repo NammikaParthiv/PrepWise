@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "../../../utils/axios.js";
 import { showErrorAlert } from "../../../utils/errorMessage.js";
+import { notifyError, notifySuccess } from "../../../utils/notifications.js";
 
 function WMockInterview() {
   const location = useLocation();
@@ -20,13 +21,13 @@ function WMockInterview() {
 
   useEffect(() => {
     if (!interviewData || !interviewData.questions) {
-      alert("No active interview session found. Redirecting to simulator.");
+      notifyError("No active interview session found. Redirecting to simulator.");
       navigate("/u/interview_simulator", { replace: true });
       return;
     }
 
     if (sessionStorage.getItem(`endedInterview:${interviewData._id}`)) {
-      alert("This interview session has already ended.");
+      notifyError("This interview session has already ended.");
       navigate("/u/interview_simulator", { replace: true });
     }
   }, [interviewData, navigate]);
@@ -104,6 +105,7 @@ function WMockInterview() {
         interviewId: interviewData._id,
         answers: formattedAnswers,
       });
+      notifySuccess("Interview submitted successfully.");
 
       if (interviewSessionKey) {
         sessionStorage.setItem(interviewSessionKey, "true");

@@ -2,6 +2,7 @@ import loginBG from "../assets/login.png";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "../utils/axios.js";
+import { notifyError, notifySuccess } from "../utils/notifications.js";
 
 function Register() {
   const navigate = useNavigate();
@@ -17,10 +18,10 @@ function Register() {
         email,
         password,
       });
-      alert(res.data.msg);
+      notifySuccess(res.data.msg);
       navigate("/login");
     } catch (error) {
-      alert(error.response?.data?.msg || "Registration failed");
+      notifyError(error.response?.data?.msg || "Registration failed");
     }
   }
 

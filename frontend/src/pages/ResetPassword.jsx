@@ -2,6 +2,7 @@ import loginBG from "../assets/login.png";
 import axios from "../utils/axios.js";
 import { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+import { notifyError, notifySuccess } from "../utils/notifications.js";
 
 function ResetPassword() {
   const navigate = useNavigate();
@@ -25,10 +26,10 @@ function ResetPassword() {
         newPassword,
       });
 
-      alert(res.data.msg || "Password reset successful!");
+      notifySuccess(res.data.msg || "Password reset successful!");
       navigate("/login", { replace: true });
     } catch (error) {
-      alert(error.response?.data?.msg || "Invalid or expired OTP.");
+      notifyError(error.response?.data?.msg || "Invalid or expired OTP.");
     } finally {
       setLoading(false);
     }

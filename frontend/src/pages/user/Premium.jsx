@@ -6,7 +6,6 @@ const comparisonRows = [
   { label: "AI resume analysis", free: true, premium: true },
   { label: "Written and voice interviews", free: true, premium: true },
   { label: "Interview feedback and history", free: true, premium: true },
-  { label: "Study planner and notes", free: true, premium: true },
 ];
 
 function PlanValue({ value, highlighted = false }) {
@@ -41,7 +40,7 @@ function Premium() {
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#1558C9]/15 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 -left-16 h-64 w-64 rounded-full bg-violet-400/20 blur-3xl" />
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#1558C9]/20 bg-[#EAF2FF] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1558C9] dark:border-[#D4FF24]/30 dark:bg-[#D4FF24]/10 dark:text-[#D4FF24]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1558C9]/20 bg-[#EAF2FF] px-4 py-2 text-base font-extrabold uppercase tracking-[0.14em] text-[#1558C9] dark:border-[#D4FF24]/30 dark:bg-[#D4FF24]/10 dark:text-[#D4FF24] sm:text-lg">
               <FaCrown /> PrepWise Premium
             </span>
             <h1 className="mt-5 text-3xl font-black tracking-tight text-[#0B1E4B] dark:text-white sm:text-5xl">
@@ -66,7 +65,7 @@ function Premium() {
             <ul className="mt-6 space-y-4">
               <li className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3 text-sm dark:border-slate-800">
                 <span className="text-slate-600 dark:text-slate-300">AI actions per day</span>
-                <PlanValue value="5" />
+                <PlanValue value="5 per day" />
               </li>
               <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200"><PlanValue value /> Core PrepWise tools</li>
               <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200"><PlanValue value /> Saved history and feedback</li>
@@ -81,10 +80,10 @@ function Premium() {
               <h2 className="mt-2 text-2xl font-black text-[#0B1E4B] dark:text-white">Practise with more freedom</h2>
             </div>
             <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-4xl font-black text-[#0B1E4B] dark:text-white">₹499</span>
+              <span className="text-4xl font-black text-[#0B1E4B] dark:text-white">₹499/-</span>
               <span className="text-lg font-bold text-slate-400 line-through">₹999</span>
             </div>
-            <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Displayed offer price</p>
+            <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">For 6 months</p>
             <ul className="mt-5 space-y-4">
               <li className="flex items-center justify-between gap-3 border-b border-[#1558C9]/10 pb-3 text-sm dark:border-white/10">
                 <span className="text-slate-700 dark:text-slate-200">AI actions per day</span>

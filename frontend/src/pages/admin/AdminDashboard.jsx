@@ -7,7 +7,7 @@ function HomePage() {
   return (
     <div className="min-h-screen transition-all duration-500 bg-linear-to-r from-indigo-300 via-sky-100 to-blue-300 dark:from-slate-900 dark:via-indigo-950 dark:to-slate-900 pt-16 sm:pt-32 overflow-x-hidden">
 
-      <div className="pt-10 pb-10 sm:pt-30 sm:pb-25 px-6 sm:px-10 text-center border-2 sm:border-4 rounded-3xl sm:rounded-4xl mx-4 sm:mx-40 shadow-2xl border-slate-900 bg-linear-to-br from-indigo-600 via-violet-600 to-purple-700 dark:border-green-500 dark:bg-indigo-800">
+      <div className="pt-10 pb-10 sm:pt-30 sm:pb-25 px-6 sm:px-10 text-center border-2 sm:border-4 rounded-3xl sm:rounded-4xl mx-4 sm:mx-40 shadow-2xl border-[#0B1E4B] bg-linear-to-br from-[#1558C9] via-[#312E81] to-[#0B1E4B] dark:border-[#D4FF24]/70 dark:from-[#030407] dark:via-[#102B5B] dark:to-[#1558C9]">
         <h1 className="text-4xl sm:text-7xl font-extrabold text-white tracking-tight">
           Welcome<span className="text-amber-300 dark:text-blue-400"> Admin</span>
         </h1>
@@ -25,21 +25,18 @@ function HomePage() {
       {/* Feature Cards Section */}
       <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-20 px-6 sm:px-20 mt-12 md:mt-24">
         <FeatureCard
-          gradient="from-purple-400 to-purple-600"
           heading="Statistics"
           description="Track platform usage and performance."
           image={statistics_pic}
           link="/admin/statistics"
         />
         <FeatureCard
-          gradient="from-green-400 to-green-600"
           heading="Manage Users"
           description="View, edit, and control user accounts."
           image={manage_users_pic}
           link="/admin/users"
         />
         <FeatureCard
-          gradient="from-blue-400 to-blue-600"
           heading="Add References"
           description="Upload and manage reference materials."
           image={add_reference_pic}
@@ -95,7 +92,7 @@ function HomePage() {
 
 export default HomePage;
 
-function FeatureCard({ gradient, heading, description, image, link }) {
+function FeatureCard({ heading, description, image, link }) {
   const navigate = useNavigate();
 
   return (
@@ -117,8 +114,8 @@ function FeatureCard({ gradient, heading, description, image, link }) {
         duration-300
         border-2
         border-gray-200
-        dark:bg-slate-800
-        dark:border-slate-700
+        dark:bg-[#0B1E4B]
+        dark:border-[#1558C9]/50
       "
     >
       <div className="h-48 sm:h-64 overflow-hidden">
@@ -137,9 +134,9 @@ function FeatureCard({ gradient, heading, description, image, link }) {
       </div>
 
       <div
-        className={`bg-linear-to-r ${gradient} p-6 h-40 flex flex-col justify-center`}
+        className="flex h-40 flex-col justify-center bg-linear-to-br from-[#1558C9] via-[#312E81] to-[#0B1E4B] p-6 dark:from-[#030407] dark:via-[#102B5B] dark:to-[#1558C9]"
       >
-        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-3 text-center">
+        <h2 className="mb-3 text-center text-2xl font-bold text-white sm:text-3xl">
           {heading}
         </h2>
         <p className="text-white text-center text-xs sm:text-sm leading-relaxed">

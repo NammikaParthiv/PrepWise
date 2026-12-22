@@ -3,3 +3,13 @@
 .font-handwritting {
     font-family: 'pacifico', cursive;
 }
+
+@keyframes notification-drain {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+.notification-timer-fill {
+    animation: notification-drain 3s linear forwards;
+    transform-origin: left center;
+}

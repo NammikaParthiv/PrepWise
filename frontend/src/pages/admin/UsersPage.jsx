@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "../../utils/axios.js";
+import { notifyError, notifySuccess } from "../../utils/notifications.js";
 
 const UsersPage = () => {
   const [users, setUsers] = useState([]);
@@ -71,10 +72,11 @@ const UsersPage = () => {
 
       setUsers(response.data.users || []);
       setPagination(response.data.pagination || {});
+      notifySuccess("User deleted successfully.");
     } catch (error) {
       console.error("Delete failed:", error);
 
-      alert(error.response?.data?.msg || "Failed to delete user.");
+      notifyError(error.response?.data?.msg || "Failed to delete user.");
     }
   };
 
@@ -91,9 +93,10 @@ const UsersPage = () => {
           currentUser._id === user._id ? response.data.user : currentUser,
         ),
       );
+      notifySuccess(`User ${isPremium ? "upgraded to Premium" : "changed to Free"} successfully.`);
     } catch (error) {
       console.error("Plan update failed:", error);
-      alert(error.response?.data?.msg || "Failed to update the user's plan.");
+      notifyError(error.response?.data?.msg || "Failed to update the user's plan.");
     } finally {
       setUpdatingPlanId(null);
     }

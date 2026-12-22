@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import axios from "../../../utils/axios.js";
 import { showErrorAlert } from "../../../utils/errorMessage.js";
+import { notifyError, notifySuccess } from "../../../utils/notifications.js";
 
 function MockInterview() {
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ function MockInterview() {
     if (!interview?._id) return;
 
     if (sessionStorage.getItem(`endedInterview:${interview._id}`)) {
-      alert("This interview session has already ended.");
+      notifyError("This interview session has already ended.");
       navigate("/u/interview_simulator", { replace: true });
       return;
     }
@@ -90,7 +91,7 @@ function MockInterview() {
         }
       } catch (error) {
         console.error("Error accessing webcam/microphone:", error);
-        alert("Camera and Microphone permissions are required to take this mock interview.");
+        notifyError("Camera and microphone permissions are required to take this mock interview.");
       }
     }
     setupCamera();
@@ -210,6 +211,7 @@ function MockInterview() {
         interviewId: interview._id,
         answers: finalAnswers.map((a) => ({ answer: a?.answer || "[No clear speech detected]" })),
       });
+      notifySuccess("Interview submitted successfully.");
 
       if (interviewSessionKey) {
         sessionStorage.setItem(interviewSessionKey, "true");

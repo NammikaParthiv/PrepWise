@@ -24,6 +24,7 @@ import { useAuth } from "./context/AuthProvider";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import Premium from "./pages/user/Premium";
+import NotificationViewport from "./pages/components/NotificationViewport.jsx";
 function App() {
   const { user } = useAuth();
   const location = useLocation();
@@ -95,6 +96,7 @@ function App() {
           <Route path="/admin/users" element={<Users />} />
         </Route>
       </Routes>
+      <NotificationViewport />
       </div>
   );
 }

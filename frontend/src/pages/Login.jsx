@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider.jsx";
 import { getErrorMessage } from "../utils/errorMessage.js";
+import { FcGoogle } from "react-icons/fc";
+import { notifyError, notifySuccess } from "../utils/notifications.js";
 
 function Login() {
   const { user, setUser } = useAuth();
@@ -33,6 +35,7 @@ function Login() {
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
+      notifySuccess("Login successful.");
 
       if (setUser) setUser(res.data.user);
 
@@ -48,11 +51,11 @@ function Login() {
       }
 
       if (error.response?.status === 404) {
-        alert(error.response?.data?.msg || "No account exists with this email address.");
+        notifyError(error.response?.data?.msg || "No account exists with this email address.");
         return;
       }
 
-      alert(getErrorMessage(error, "Login failed. Please try again."));
+      notifyError(getErrorMessage(error, "Login failed. Please try again."));
     }
   };
 
@@ -64,11 +67,11 @@ function Login() {
           backgroundImage: `url(${loginBG})`,
         }}
       >
-        <div className="bg-white h-100 w-full sm:w-150 rounded-lg text-center opacity-50 flex flex-col justify-center items-center p-6">
+        <div className="flex min-h-100 w-full flex-col items-center justify-center rounded-2xl border border-white/70 bg-white/95 p-6 text-center opacity-50 shadow-2xl shadow-slate-950/20 backdrop-blur-sm sm:w-150 sm:p-8">
           <h1 className="font-bold text-4xl mb-6 text-gray-900">Login</h1>
           <form
             onSubmit={submitHandle}
-            className="flex flex-col space-y-6 justify-center items-center w-full"
+            className="flex w-full flex-col items-center justify-center space-y-4"
           >
             <input
               type="email"
@@ -111,12 +114,21 @@ function Login() {
 
             <button
               type="submit"
-              className="bg-green-600 text-white rounded px-7 py-3 mx-5 cursor-pointer"
+              className="rounded-xl bg-green-600 px-9 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-green-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 cursor-pointer"
             >
               Login
             </button>
+            <button
+              type="button"
+              disabled
+              title="Google sign-in will be available after OAuth is configured"
+              className="flex w-72 max-w-full items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm cursor-not-allowed"
+            >
+              <FcGoogle aria-hidden="true" className="text-xl" />
+              Continue with Google
+            </button>
           </form>
-          <p className="mt-3 text-gray-900">
+          <p className="mt-4 text-sm text-gray-900 sm:text-base">
             Don’t have an account?{" "}
             <Link to="/register" className="text-blue-600 font-semibold">
               Sign up

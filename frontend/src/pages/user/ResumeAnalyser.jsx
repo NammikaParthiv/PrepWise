@@ -2,6 +2,7 @@ import axios from "../../utils/axios.js";
 import { useState } from "react";
 import { FaCloudUploadAlt, FaFilePdf, FaCheckCircle, FaExclamationTriangle, FaLightbulb, FaSpinner } from "react-icons/fa";
 import { showErrorAlert } from "../../utils/errorMessage.js";
+import { notifyError, notifySuccess } from "../../utils/notifications.js";
 
 function ResumeAnalyser() {
   const [resume, setResume] = useState(null);
@@ -12,7 +13,7 @@ function ResumeAnalyser() {
 
   const handleSubmit = async () => {
     if (!resume || !jobDesc) {
-      alert("Please select both resume and job description");
+      notifyError("Please select both resume and job description");
       return;
     }
 
@@ -27,6 +28,7 @@ function ResumeAnalyser() {
   headers: { "Content-Type": undefined },
 });
       setAnalysisResult(res.data.data);
+      notifySuccess("Resume analysis completed successfully.");
     } catch (error) {
       console.log("Resume Upload Failed", error);
       showErrorAlert(error, "Resume analysis failed. Please try again.");

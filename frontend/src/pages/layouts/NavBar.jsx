@@ -2,7 +2,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthProvider";
 import { useTheme } from "../../context/ThemeProvider";
-import { FaArrowLeft, FaCrown } from "react-icons/fa";
+import { FaArrowLeft, FaCrown, FaPlus } from "react-icons/fa";
 
 function NavBar() {
   const navigate = useNavigate();
@@ -94,13 +94,13 @@ function NavBar() {
               type="button"
               aria-label={user?.isPremium ? "Premium member" : "View Premium"}
               onClick={() => !user?.isPremium && navigate("/u/premium", { replace: true })}
-              className={`group inline-flex h-10 items-center justify-center overflow-hidden whitespace-nowrap rounded-xl shadow-md shadow-black/15 transition-[width,background-color,transform] duration-300 md:h-11 ${user?.isPremium ? "w-10 border border-[#D4FF24]/60 bg-[#D4FF24] text-[#0B1E4B] md:w-11" : "w-10 border border-white/35 bg-white/15 text-white hover:w-28 hover:scale-105 hover:bg-white/25 focus-visible:w-28 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-11 md:hover:w-28 md:focus-visible:w-28"}`}
+              className={`group inline-flex h-10 items-center justify-center overflow-hidden whitespace-nowrap rounded-xl shadow-md shadow-black/15 transition-[width,background-color,transform] duration-300 md:h-11 ${user?.isPremium ? "w-10 border border-[#D4FF24]/60 bg-[#D4FF24] text-[#0B1E4B] md:w-11" : "w-10 border border-[#D4FF24]/60 bg-[#D4FF24] text-[#0B1E4B] hover:w-28 hover:scale-105 hover:bg-[#E2FF5C] focus-visible:w-28 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-11 md:hover:w-28 md:focus-visible:w-28"}`}
             >
               {user?.isPremium ? (
                 <FaCrown className="shrink-0 text-base md:text-lg" />
               ) : (
                 <>
-                  <span className="shrink-0 text-lg font-bold">+</span>
+                  <FaPlus className="shrink-0 text-xl" />
                   <span className="ml-0 max-w-0 overflow-hidden text-sm font-extrabold opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:max-w-16 group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-16 group-focus-visible:opacity-100">
                     Premium
                   </span>
