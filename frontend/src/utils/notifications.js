@@ -1,9 +1,9 @@
 const NOTIFICATION_EVENT = "prepwise:notification";
 
-export const notify = (message, type = "error") => {
+export const notify = (message, type = "error", action = null) => {
   window.dispatchEvent(
     new CustomEvent(NOTIFICATION_EVENT, {
-      detail: { message: String(message), type },
+      detail: { message: String(message), type, action },
     }),
   );
 };

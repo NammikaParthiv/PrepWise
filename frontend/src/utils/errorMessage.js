@@ -1,4 +1,4 @@
-import { notifyError } from "./notifications.js";
+import { notify, notifyError } from "./notifications.js";
 
 export const getErrorMessage = (
   error,
@@ -37,5 +37,9 @@ export const getErrorMessage = (
 };
 
 export const showErrorAlert = (error, fallback) => {
+  if (error.response?.data?.code === "DAILY_AI_LIMIT_REACHED" && error.response.data.upgradeAvailable) {
+    notify(error.response.data.msg, "error", { label: "Get Premium", path: "/u/premium" });
+    return;
+  }
   notifyError(getErrorMessage(error, fallback));
 };

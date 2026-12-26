@@ -1,7 +1,7 @@
 import { FaCheck, FaCrown, FaLock } from "react-icons/fa";
 
 const comparisonRows = [
-  { label: "AI actions per day", free: "5", premium: "10" },
+  { label: "AI actions per day", free: "2 per day", premium: "10 per day" },
   { label: "Detailed notes library", free: false, premium: true },
   { label: "AI resume analysis", free: true, premium: true },
   { label: "Written and voice interviews", free: true, premium: true },
@@ -47,7 +47,7 @@ function Premium() {
               Make more room to practise.
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-              Get twice the daily AI allowance and unlock the detailed notes library for your preparation.
+              Get five times the daily AI allowance and unlock the detailed notes library for your preparation.
             </p>
           </div>
         </section>
@@ -65,7 +65,7 @@ function Premium() {
             <ul className="mt-6 space-y-4">
               <li className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3 text-sm dark:border-slate-800">
                 <span className="text-slate-600 dark:text-slate-300">AI actions per day</span>
-                <PlanValue value="5 per day" />
+                <PlanValue value="2 per day" />
               </li>
               <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200"><PlanValue value /> Core PrepWise tools</li>
               <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-200"><PlanValue value /> Saved history and feedback</li>

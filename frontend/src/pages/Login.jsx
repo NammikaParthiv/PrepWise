@@ -6,6 +6,8 @@ import { useAuth } from "../context/AuthProvider.jsx";
 import { getErrorMessage } from "../utils/errorMessage.js";
 import { FcGoogle } from "react-icons/fc";
 import { notifyError, notifySuccess } from "../utils/notifications.js";
+import AuthAppearanceControl from "./components/AuthAppearanceControl.jsx";
+import PasswordField from "./components/PasswordField.jsx";
 
 function Login() {
   const { user, setUser } = useAuth();
@@ -13,6 +15,7 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [opacity, setOpacity] = useState(50);
 
   useEffect(() => {
     if (user) {
@@ -67,7 +70,8 @@ function Login() {
           backgroundImage: `url(${loginBG})`,
         }}
       >
-        <div className="flex min-h-100 w-full flex-col items-center justify-center rounded-2xl border border-white/70 bg-white/95 p-6 text-center opacity-50 shadow-2xl shadow-slate-950/20 backdrop-blur-sm sm:w-150 sm:p-8">
+        <div className="relative w-full sm:w-150">
+        <div style={{ opacity: opacity / 100 }} className="flex min-h-100 w-full flex-col items-center justify-center rounded-2xl border border-white/70 bg-white/95 p-6 text-center shadow-2xl shadow-slate-950/20 backdrop-blur-sm sm:p-8">
           <h1 className="font-bold text-4xl mb-6 text-gray-900">Login</h1>
           <form
             onSubmit={submitHandle}
@@ -81,9 +85,8 @@ function Login() {
               onChange={(e) => setEmail(e.target.value)}
             />
             <div className="w-90 max-w-full">
-              <input
-                type="password"
-                placeholder="Password"
+              <PasswordField
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
@@ -134,6 +137,8 @@ function Login() {
               Sign up
             </Link>
           </p>
+        </div>
+        <AuthAppearanceControl opacity={opacity} onChange={setOpacity} />
         </div>
       </div>
     </>

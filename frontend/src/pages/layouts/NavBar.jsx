@@ -110,8 +110,7 @@ function NavBar() {
           </div>
         )}
 
-        {open && (
-          <div className="absolute right-0 top-16 z-50 w-40 overflow-hidden rounded-xl border border-blue-100 bg-white text-black shadow-xl animate-in fade-in zoom-in duration-200 md:top-20">
+          <div inert={!open} aria-hidden={!open} className={`absolute right-0 top-16 z-50 w-40 origin-top-right overflow-hidden rounded-xl border border-blue-100 bg-white text-black shadow-xl transition-[transform,opacity,visibility] duration-300 ease-out md:top-20 ${open ? 'visible translate-y-0 scale-y-100 opacity-100' : 'invisible -translate-y-2 scale-y-90 opacity-0 pointer-events-none'}`}>
             {user?.role === "user" && (
               <button
                 className="block w-full text-left px-4 py-3 hover:bg-gray-100"
@@ -138,7 +137,6 @@ function NavBar() {
               Sign Out ➜
             </button>
           </div>
-        )}
       </div>
     </nav>
   );

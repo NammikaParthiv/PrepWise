@@ -10,7 +10,7 @@ const aiRateLimiter = async (req, res, next) => {
     }
 
     const userId = req.user._id.toString();
-    const dailyLimit = req.user.isPremium ? 10 : 5;
+    const dailyLimit = req.user.isPremium ? 10 : 2;
 
     // One counter per user
     const key = `rate:ai:user:${userId}`;
@@ -58,8 +58,11 @@ const aiRateLimiter = async (req, res, next) => {
       );
 
       return res.status(429).json({
-        msg: "Today's AI limit has been reached. Please check again tomorrow.",
+        msg: req.user.isPremium
+          ? "You've reached your daily AI allowance. Please return when your allowance resets."
+          : "You've reached your daily AI allowance. Upgrade to Premium for more practice and a better PrepWise experience.",
         code: "DAILY_AI_LIMIT_REACHED",
+        upgradeAvailable: !req.user.isPremium,
         retryAfterSeconds: Math.max(ttl, 0),
       });
     }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { FaCheckCircle, FaExclamationCircle, FaTimes } from "react-icons/fa";
 import { NOTIFICATION_EVENT } from "../../utils/notifications.js";
 
@@ -37,9 +38,14 @@ function NotificationViewport() {
         ) : (
           <FaExclamationCircle className="mt-0.5 shrink-0 text-lg text-rose-600 dark:text-rose-400" />
         )}
-        <p className="min-w-0 flex-1 text-sm font-semibold leading-5 sm:text-base">
+        <div className="min-w-0 flex-1 text-sm font-semibold leading-5 sm:text-base">
           {notification.message}
-        </p>
+          {notification.action && (
+            <Link to={notification.action.path} onClick={() => setNotification(null)} className="mt-2 inline-block rounded-lg bg-[#1558C9] px-3 py-1.5 text-sm font-bold text-white hover:bg-blue-800">
+              {notification.action.label}
+            </Link>
+          )}
+        </div>
         <button
           type="button"
           onClick={() => setNotification(null)}

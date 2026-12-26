@@ -3,12 +3,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "../utils/axios.js";
 import { notifyError, notifySuccess } from "../utils/notifications.js";
+import AuthAppearanceControl from "./components/AuthAppearanceControl.jsx";
+import PasswordField from "./components/PasswordField.jsx";
 
 function Register() {
   const navigate = useNavigate();
   const [name,setName] = useState("");
   const [email, setEmail] = useState("");
   const [password,setPassword] = useState("");
+  const [opacity, setOpacity] = useState(50);
 
   const submitHandle = async (e)=>{
     e.preventDefault();
@@ -33,7 +36,8 @@ function Register() {
           backgroundImage: `url(${loginBG})`,
         }}
       >
-        <div className="bg-white h-130 w-full sm:w-150 rounded-lg text-center opacity-50 flex flex-col justify-center items-center p-6">
+        <div className="relative w-full sm:w-150">
+        <div style={{ opacity: opacity / 100 }} className="bg-white h-130 w-full rounded-lg text-center flex flex-col justify-center items-center p-6">
           <h1 className="font-bold text-4xl mb-2 text-gray-900">Register</h1>
           <p className="mb-5 text-gray-900 font-semibold">Fill the following details</p>
           <form 
@@ -54,13 +58,14 @@ function Register() {
               onChange={(e)=>setEmail(e.target.value)}
               className="border w-90 max-w-full border-gray-700 placeholder:text-black text-gray-900 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e)=> setPassword(e.target.value)}
-              className="border w-90 max-w-full border-gray-700 placeholder:text-black text-gray-900 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+            <div className="w-90 max-w-full">
+              <PasswordField
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="border w-full border-gray-700 placeholder:text-black text-gray-900 rounded py-2 px-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
             <button
               type="submit"
               className="bg-green-600 text-white rounded px-7 py-3 mx-5 cursor-pointer font-semibold"
@@ -74,6 +79,8 @@ function Register() {
               Login
             </a>
           </p>
+        </div>
+        <AuthAppearanceControl opacity={opacity} onChange={setOpacity} />
         </div>
       </div>
     </>
